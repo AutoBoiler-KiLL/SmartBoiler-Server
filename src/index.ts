@@ -22,9 +22,7 @@ app.get('/boiler/:boilerId/:command', (c) => {
   const boilerId = c.req.param('boilerId')
   const command = c.req.param('command')
   if (!boilerId || !command) return c.text(ResponseStatus.MISSING_PARAMS, 400)
-
-  if (!activeWebSockets.has(boilerId)) return c.text(ResponseStatus.NO_ACTIVE_WS, 400)
-  
+    
   const sentMessageStatus = sendMessageToBoiler(boilerId, command)
   return c.text(sentMessageStatus, sentMessageStatus === ResponseStatus.OK ? 200 : 400)
 })
